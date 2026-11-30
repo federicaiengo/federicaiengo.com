@@ -138,3 +138,10 @@ Evidence: 15 of 28 original Snowflake/dbt models validated on synthetic inputs w
 Editorial: owner-approved prose "Reliable Data Pipelines Need More Than Successful Executions"; no private source/project details, no tutorials, no unsubstantiated professional claims.
 Safety gate: existing dedicated Federica Pages workflow must pass site audits, Python unit tests, Astro build and Pages deployment. Do not claim public success until workflow green and live page independently verified.
 Exclusions: draft documentation PR #6 not merged; no CV, LinkedIn, Pinterest, confidential checkpoints, brand logo/image redesign or Gossmere materials.
+
+
+Release: 2026-11-30 second evidence-led article — What Is DuckDB and When Does It Make Sense?
+Scope: reviewed PR #11 merge 6b0eb15a82967830d14f5bcfcba8865d87d3f0e3 (new article, article index and E-Commerce reciprocal link); post-deploy HTTP audit PR #10 merged at 29f9bf3fd72abdbd61f1340df03ca5089e290c15, covering CSV and DuckDB routes and evidence boundaries.
+Preflight: run 46431267760 COMPLETED SUCCESS, actual logs confirm 85/85 tests OK and Astro generated 15 pages including /articles/what-is-duckdb/, sitemap generated. Portfolio CSV CI run 46431092201 SUCCESS 19/19 tests; no new public case-study claims added.
+Authorization: owner requested continuation after the stated conditional release gate on 30 November 2026.
+Gate: guarded dedicated Windows build and Pages deploy must complete successfully; then automatic read-only live HTTP audit. Publication date intentionally omitted until actual publication is confirmed; no indexing or ranking claims. No private research, CV, social, runner configuration or unrelated project changes.
