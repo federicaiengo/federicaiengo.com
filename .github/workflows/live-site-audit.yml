@@ -76,8 +76,14 @@ jobs:
           from html.parser import HTMLParser
 
           origin = 'https://federicaiengo.com'
-          paths = ['/', '/articles/', '/articles/reliable-data-pipelines/', '/about/', '/projects/', '/projects/csv-data-quality-audit/', '/research/', '/ai-search/', '/projects/ai-search-competitive-intelligence/', '/projects/cyber-risk-assessment/', '/projects/ecommerce-technical-evidence/', '/projects/hr-attrition-evidence/', '/projects/insurance-claims-evidence/', '/projects/seo-aeo-geo-optimization/', '/robots.txt', '/sitemap-index.xml']
+          paths = ['/', '/articles/', '/articles/reliable-data-pipelines/', '/articles/what-is-duckdb/', '/about/', '/projects/', '/projects/csv-data-quality-audit/', '/research/', '/ai-search/', '/projects/ai-search-competitive-intelligence/', '/projects/cyber-risk-assessment/', '/projects/ecommerce-technical-evidence/', '/projects/hr-attrition-evidence/', '/projects/insurance-claims-evidence/', '/projects/seo-aeo-geo-optimization/', '/robots.txt', '/sitemap-index.xml']
           expected_content = {
+              '/articles/what-is-duckdb/': (
+                  'What Is DuckDB and When Does It Make Sense?',
+                  'Portability is not semantic equivalence',
+                  'connected subset of 15 original SQL models',
+                  'No cross-engine performance benchmark has been established'
+              ),
               '/projects/': (
                   '15 original SQL models',
                   '58/58 Python unittest methods',
