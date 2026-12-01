@@ -145,3 +145,10 @@ Scope: reviewed PR #11 merge 6b0eb15a82967830d14f5bcfcba8865d87d3f0e3 (new artic
 Preflight: run 46431267760 COMPLETED SUCCESS, actual logs confirm 85/85 tests OK and Astro generated 15 pages including /articles/what-is-duckdb/, sitemap generated. Portfolio CSV CI run 46431092201 SUCCESS 19/19 tests; no new public case-study claims added.
 Authorization: owner requested continuation after the stated conditional release gate on 30 November 2026.
 Gate: guarded dedicated Windows build and Pages deploy must complete successfully; then automatic read-only live HTTP audit. Publication date intentionally omitted until actual publication is confirmed; no indexing or ranking claims. No private research, CV, social, runner configuration or unrelated project changes.
+
+
+Release: 2026-12-01 verified article publication date and CSV regression evidence
+Scope: site PR #12 merge ebd397b0fa6335fb32b189763b07ea1e5de330a5, exactly three Astro pages: DuckDB actual publication date 2026-11-30 in Article JSON-LD/byline and Articles index; CSV case-study verified synthetic CI evidence. No article-body, design or workflow changes.
+Gate: source preflight 46641240779 COMPLETED SUCCESS, 85 tests OK, 15 pages built; portfolio CI 46641178333 COMPLETED SUCCESS, 19 tests and deterministic immutable synthetic reports.
+Authorization: owner explicitly requested this controlled deployment after complete PASS on 1 December 2026.
+Release remains pending until guarded Pages build and deploy succeed, followed by automatic read-only live HTTP audit. No private research, indexing claims, CV, social, or runner configuration changes.
