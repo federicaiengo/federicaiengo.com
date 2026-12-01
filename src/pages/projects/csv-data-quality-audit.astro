@@ -30,6 +30,14 @@ const repo = 'https://github.com/federicaiengo/data-analytics-portfolio/tree/mai
 <p class="note">The figures describe fixed expectations from a synthetic fixture, not live business measurements. Multiple checks may flag the same record; eight observations do not mean eight different defective rows.</p>
 </section>
 
+<section aria-labelledby="verification">
+<h2 id="verification">Reproducibility and verified evidence</h2>
+<p>A dedicated Windows CI run on 30 November 2026 passed all <strong>19 Python regression tests</strong>, including malformed quoting, valid escaped quotes, multiline fields, Windows line endings and a final record without a newline.</p>
+<p>Two executions of the synthetic audit preserved the input file's SHA-256 digest and produced byte-identical JSON reports. Both runs confirmed the expected six records read, five analyzed and eight overlapping observations.</p>
+<p class="note">These results establish the tested behavior for controlled fictional input, not universal CSV compatibility or production-scale reliability.</p>
+<div class="links"><a href="https://github.com/federicaiengo/data-analytics-portfolio/actions/runs/46431092201" target="_blank" rel="noopener noreferrer">Inspect the verified CI run ↗</a></div>
+</section>
+
 <section aria-labelledby="workflow">
 <h2 id="workflow">From a messy export to a reviewable decision</h2>
 <ol>
