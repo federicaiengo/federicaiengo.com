@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-// Publication date is intentionally unset until the authorized release.
+const published = '2026-11-30';
 const articleStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'What Is DuckDB and When Does It Make Sense?',
   description: 'An architectural assessment of DuckDB for embedded analytics and SQL validation, with trade-offs against managed warehouses and evidence from an e-commerce project.',
+  datePublished: published,
   inLanguage: 'en',
   author: { '@type': 'Person', '@id': 'https://federicaiengo.com/#person', name: 'Federica Iengo', url: 'https://federicaiengo.com/' },
   mainEntityOfPage: 'https://federicaiengo.com/articles/what-is-duckdb/'
@@ -18,7 +19,7 @@ const articleStructuredData = {
       <p class="eyebrow">Data Engineering · Architecture · DuckDB</p>
       <h1>What Is DuckDB and When Does It Make Sense?</h1>
       <p class="deck">Choosing where analytical work runs is as much an architectural decision as choosing the database itself.</p>
-      <p class="byline">By Federica Iengo</p>
+      <p class="byline">By Federica Iengo <span aria-hidden="true">·</span> <time datetime={published}>30 November 2026</time></p>
     </header>
     <div class="article-body">
       <p>The most interesting question about DuckDB is not whether it can execute analytical SQL. It is which parts of an analytical system actually need a separate database service, and which can be evaluated closer to the application, the data or the test environment.</p>
