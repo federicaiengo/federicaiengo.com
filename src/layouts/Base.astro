@@ -127,4 +127,54 @@ footer{border-top:1px solid #1d1d1d;padding:30px 0 38px;color:#999;display:flex;
 a:focus-visible,.copy-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}
 @media(max-width:680px){body{padding:0 20px}.site-header{min-height:78px;align-items:flex-start;padding:22px 0;flex-direction:column;gap:15px}nav{gap:16px}main{padding-top:38px}main.home-main{padding-top:22px}h1{font-size:clamp(2rem,8.3vw,2.7rem);line-height:1.16;margin:1rem 0 1.4rem}h2{margin-top:2.7rem}.grid{grid-template-columns:1fr}.card{padding:21px;min-height:0}.card:before{left:21px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+
+/* FI Evidence Studio / interior edition. The approved home-main is excluded. */
+body:has(> main:not(.home-main)){
+  max-width:1440px;padding-inline:5%;background:#080809;
+}
+body:has(> main:not(.home-main))>.site-header{
+  min-height:76px;border-bottom:1px solid #30291a;gap:20px;
+}
+body:has(> main:not(.home-main))>.site-header nav{gap:clamp(12px,2vw,24px)}
+body:has(> main:not(.home-main))>.site-header nav a{font-size:.84rem;color:#c5c1b6}
+body:has(> main:not(.home-main))>.site-header nav a:hover{color:var(--gold)}
+main:not(.home-main){
+  --line:#393024;--surface:#0c0b09;--measure:760px;
+  position:relative;min-width:0;padding-top:clamp(48px,6.5vw,94px);
+  background:radial-gradient(ellipse 52% 360px at 85% 0%,#a9792520,transparent 100%);
+}
+main:not(.home-main) h1{font-size:clamp(2.4rem,5.8vw,5.35rem);font-weight:800;line-height:1.04;letter-spacing:-.055em;overflow-wrap:break-word}
+main:not(.home-main) h2{letter-spacing:-.045em;font-weight:750}
+main:not(.home-main) .eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.13em}
+main:not(.home-main) .lead{color:#c6c1b7;line-height:1.75}
+main:not(.home-main) .card,
+main:not(.home-main) .article-card,
+main:not(.home-main) .tiles article,
+main:not(.home-main) .steps article,
+main:not(.home-main) .casegrid>a,
+main:not(.home-main) .field-grid article{
+  min-width:0;border-radius:3px;border-color:#393024;border-top:1px solid #98763b;
+  background:linear-gradient(145deg,#19150e,#0b0b0b 76%);
+  box-shadow:0 12px 32px #0003;
+}
+main:not(.home-main) .card:hover,
+main:not(.home-main) .casegrid>a:hover{border-color:#b88b1e;background:linear-gradient(145deg,#241c0f,#0b0b0b 80%)}
+main:not(.home-main) .card:before{display:none}
+main:not(.home-main) :is(.evidence-note,.reader-path,.related,.cta,.next){
+  border-radius:3px;border-color:#51412a;background:linear-gradient(125deg,#18130b,#0b0b0b 70%);
+}
+main:not(.home-main) .topics span{border-radius:3px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+main:not(.home-main) .article-body h2{color:#f3e5c7}
+main:not(.home-main) .article-body p{max-width:760px}
+main:not(.home-main) .article-body pre{max-width:100%;overflow-x:auto}
+main:not(.home-main) .article-card .fi-article-cover{margin:0 0 1.4rem}
+main:not(.home-main) .fi-article-cover{display:block;width:100%;max-width:880px;margin:0 0 2.5rem;background:#080809;border:0}
+main:not(.home-main) .fi-article-cover svg{display:block;width:100%;height:auto;aspect-ratio:640/330}
+main:not(.home-main) .fi-profile-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:none}
+main:not(.home-main) .fi-profile-hero .fi-portrait{display:block;width:100%;max-width:430px;height:auto;margin:auto;mix-blend-mode:lighten;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
+body:has(> main:not(.home-main))>footer{border-top-color:#30291a}
+@media(max-width:800px){main:not(.home-main) .fi-profile-hero{grid-template-columns:minmax(0,1fr)}main:not(.home-main) .fi-profile-hero .fi-portrait{max-width:340px}main:not(.home-main) h1{font-size:clamp(2rem,8vw,3.8rem)}}
+@media(max-width:680px){body:has(> main:not(.home-main))>.site-header{padding-block:18px;gap:12px}body:has(> main:not(.home-main))>.site-header nav{gap:12px}main:not(.home-main){padding-top:38px}main:not(.home-main) .fi-article-cover{margin-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){main:not(.home-main) .card,main:not(.home-main) .casegrid>a{transition:none;transform:none}}
+
 </style>
