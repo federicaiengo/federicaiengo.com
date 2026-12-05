@@ -159,3 +159,9 @@ Scope: approved homepage redesign integrated into the existing Astro Base layout
 Source commit: f08aa9d845022804f62387a4eb8aba6d20b51125
 Authorization: owner requested integration and publication as soon as possible after approving V6.9.
 Gate: official dedicated self-hosted site runner must pass source/reference/asset audits, site regression tests, Astro build and Pages deployment. No claim of successful publication before verification.
+
+
+Release: 2026-12-05 FI Evidence Studio V7.0
+Source commit: 8dcc155b791122d8f524c3f6808cbe5b79de2cbe
+Gate: V6.9 deploy 47521993746 and source preflights 47522826090 and 47523400173 completed successfully. Official guarded self-hosted build and Pages deployment required, followed by public HTTPS verification.
+Authorization: owner explicitly approved conditional cumulative V7.0 publication after PASS. Preserve approved homepage, photographs, contents, SEO, runner and DNS; no additional design changes.
