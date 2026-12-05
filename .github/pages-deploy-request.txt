@@ -152,3 +152,10 @@ Scope: site PR #12 merge ebd397b0fa6335fb32b189763b07ea1e5de330a5, exactly three
 Gate: source preflight 46641240779 COMPLETED SUCCESS, 85 tests OK, 15 pages built; portfolio CI 46641178333 COMPLETED SUCCESS, 19 tests and deterministic immutable synthetic reports.
 Authorization: owner explicitly requested this controlled deployment after complete PASS on 1 December 2026.
 Release remains pending until guarded Pages build and deploy succeed, followed by automatic read-only live HTTP audit. No private research, indexing claims, CV, social, or runner configuration changes.
+
+
+Release: 2026-12-05 FI Evidence Studio V6.9
+Scope: approved homepage redesign integrated into the existing Astro Base layout; data observatory, evidence atlas, project visuals, case reader, article covers, SQL synthetic demonstration, approved unmodified portrait editions and matching background. Shared metadata, existing favicon assets, page routes and content retained. No DNS or unrelated project changes.
+Source commit: f08aa9d845022804f62387a4eb8aba6d20b51125
+Authorization: owner requested integration and publication as soon as possible after approving V6.9.
+Gate: official dedicated self-hosted site runner must pass source/reference/asset audits, site regression tests, Astro build and Pages deployment. No claim of successful publication before verification.
