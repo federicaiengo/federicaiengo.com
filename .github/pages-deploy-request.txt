@@ -165,3 +165,9 @@ Release: 2026-12-05 FI Evidence Studio V7.0
 Source commit: 8dcc155b791122d8f524c3f6808cbe5b79de2cbe
 Gate: V6.9 deploy 47521993746 and source preflights 47522826090 and 47523400173 completed successfully. Official guarded self-hosted build and Pages deployment required, followed by public HTTPS verification.
 Authorization: owner explicitly approved conditional cumulative V7.0 publication after PASS. Preserve approved homepage, photographs, contents, SEO, runner and DNS; no additional design changes.
+
+
+Release: 2026-12-06 professional focus and recruiter contact shortcuts
+Source commit: 0d3413f8c744c817c6e3b6d992b2e4f3f75af2d2
+Preflight: run 47633045884 SUCCESS; logs confirm 85/85 tests OK and source/reference audits without errors. Official guarded self-hosted build and Pages deployment required, followed by public HTTPS verification.
+Authorization: owner requested continued publication and professional portfolio development. Scope: About text and existing public LinkedIn, GitHub and Projects links only. Preserve homepage, imagery, existing text, SEO, runner and DNS; no public CV or private contact data.
