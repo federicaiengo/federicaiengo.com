@@ -43,5 +43,22 @@ class ProfessionalProfileTests(unittest.TestCase):
         for forbidden in ("Gossmere", "private-checkpoints", "/mnt/data/"):
             self.assertNotIn(forbidden, self.profile)
 
+    def test_capability_map_links_to_evidence(self):
+        for phrase in ("Data engineering &amp; modeling", "Python &amp; data quality",
+                       "Analytics &amp; business intelligence", "Snowflake execution is historical"):
+            self.assertIn(phrase, self.profile)
+        self.assertIn('href="/projects/hr-attrition-evidence/"', self.profile)
+        self.assertIn('href="/projects/ecommerce-technical-evidence/"', self.profile)
+        self.assertIn('href="/projects/csv-data-quality-audit/"', self.profile)
+
+    def test_hr_scope_matches_documented_evidence(self):
+        hr = source("src/pages/projects/hr-attrition-evidence.astro")
+        self.assertIn("32/32 Python tests", hr)
+        self.assertIn("38411506600", hr)
+        self.assertIn("24 cleaning and aggregation tests plus eight workbook parity tests (32 total)", self.profile)
+        self.assertIn("28 aggregate groups", self.profile)
+        self.assertIn("desktop Excel compatibility and automated XLSX regeneration remain pending", self.profile)
+        self.assertIn("38411506600", self.profile)
+
 if __name__ == "__main__":
     unittest.main()
