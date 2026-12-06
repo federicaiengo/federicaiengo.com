@@ -177,3 +177,9 @@ Release: 2026-12-06 Professional Profile
 Source commit: f33e34fb4b52ef7dae8a6d8f18d003d616ae2b37
 Preflight: 47669481546, job 146145002816, SUCCESS; official logs Ran 88 tests in 2.962s, OK; source/reference/visual audits and Astro build PASS, 16 pages including professional-profile. Dedicated self-hosted runner verified.
 Authorization: owner explicitly requested conditional deployment after PASS. Scope: Professional Profile, existing About shortcut and regression tests only. Preserve graphics, portraits, DNS, previous content and privacy; no CV or editorial drafts. Verify guarded Pages deployment and public HTTPS before declaring live.
+
+
+Release: 2026-12-06 professional capability map and HR evidence
+Source commit: 85e0b9a369f4825a5ad4d0b38de691bc2281ee6f
+Preflight: run 47683014476 job 146188169457 SUCCESS; logs Ran 90 tests in 1.103s, OK; source/reference audits zero errors, visual audit and Astro build passed, 16 pages. Dedicated runner verified.
+Authorization: owner explicitly requested release after PASS. Scope: evidence-linked capabilities and historical HR parity scope in Professional Profile, plus two source regression tests. No private records, CV, editorial drafts, homepage, image, layout, DNS or workflow changes. Verify deploy and live HTTPS independently.
