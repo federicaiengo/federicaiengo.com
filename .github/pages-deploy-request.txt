@@ -171,3 +171,9 @@ Release: 2026-12-06 professional focus and recruiter contact shortcuts
 Source commit: 0d3413f8c744c817c6e3b6d992b2e4f3f75af2d2
 Preflight: run 47633045884 SUCCESS; logs confirm 85/85 tests OK and source/reference audits without errors. Official guarded self-hosted build and Pages deployment required, followed by public HTTPS verification.
 Authorization: owner requested continued publication and professional portfolio development. Scope: About text and existing public LinkedIn, GitHub and Projects links only. Preserve homepage, imagery, existing text, SEO, runner and DNS; no public CV or private contact data.
+
+
+Release: 2026-12-06 Professional Profile
+Source commit: f33e34fb4b52ef7dae8a6d8f18d003d616ae2b37
+Preflight: 47669481546, job 146145002816, SUCCESS; official logs Ran 88 tests in 2.962s, OK; source/reference/visual audits and Astro build PASS, 16 pages including professional-profile. Dedicated self-hosted runner verified.
+Authorization: owner explicitly requested conditional deployment after PASS. Scope: Professional Profile, existing About shortcut and regression tests only. Preserve graphics, portraits, DNS, previous content and privacy; no CV or editorial drafts. Verify guarded Pages deployment and public HTTPS before declaring live.
