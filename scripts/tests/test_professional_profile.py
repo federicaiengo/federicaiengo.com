@@ -60,5 +60,13 @@ class ProfessionalProfileTests(unittest.TestCase):
         self.assertIn("desktop Excel compatibility and automated XLSX regeneration remain pending", self.profile)
         self.assertIn("38411506600", self.profile)
 
+    def test_independent_grain_example_keeps_evidence_scopes_separate(self):
+        page = source("src/pages/projects/ecommerce-technical-evidence.astro")
+        self.assertIn("order_grain_check.py", page)
+        self.assertIn("eight regression methods", page)
+        self.assertIn("not another execution of the original warehouse models", page)
+        self.assertIn("47652240883", page)
+        self.assertIn("15 original SQL models through both facts", page)
+
 if __name__ == "__main__":
     unittest.main()
