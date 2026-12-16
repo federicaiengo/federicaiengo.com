@@ -201,3 +201,10 @@ Release: 2026-12-16 shared responsive entry spacing
 Source commit: e733eb907d1fd8d158a6799a7234343c24ba6dd4
 Preflight: runs 49877151210 and 49877140569 completed SUCCESS; latest logs confirm 96 tests executed successfully, source/reference/visual audits and Astro build passed.
 Authorization: owner explicitly requested deployment after successful tests. Scope: shared entry spacing and About alignment; preserve approved graphics, portraits, content and functionality. Existing guarded Pages pipeline only. Live rendered desktop/mobile measurements remain separate pending verification.
+
+
+Release: 2026-12-16 SQL Lab accessible table containment
+Source commit: c109313b28c5a5051a140abe80222e1227e14732
+Preflight: run 49888712695 job 153743549942 completed SUCCESS; exact SHA checked out; 96/96 tests OK, source/reference/visual checks and Astro build passed.
+Browser proof: run 49888751935 job 153743693251 measured 90/90 page/viewport pairs; isolated CSS probe confirmed root scrollWidth 426 -> 360 at 375px viewport and 805 -> 753 at 768px viewport, equal to clientWidth and bodyWidth. The live run correctly failed before publication on those two cases only.
+Authorization: owner explicitly authorized deployment of the new SQL correction following positive preflight and browser proof. Scope: one CSS declaration position:relative on existing .table-wrap; preserve scrollable tables, graphics, content, SQL functionality, all other site files, DNS and shared resources. No redundant release of previous design. After guarded successful Pages release, dedicated responsive audit triggers automatically (workflow-only commit 430ce59e5732897e539008bf244b06106eb95b20); live 90/90 is pending until measured.
