@@ -166,7 +166,13 @@ jobs:
                               if urlsplit(url).path.rstrip('/')=='/tools/sql' and 'SQL Visual Laboratory' not in v['title']: failures.append((url,width,'SQL identity mismatch'))
                               if abs(v['viewportWidth']-width)>1: failures.append((url,width,'viewport mismatch'))
                               print(json.dumps(dict(viewport=width,**v)),flush=True)
-                              if v['scrollWidth']>v['width']+2 or v['bodyWidth']>v['width']+2: failures.append((url,width,'document overflow'))
+                              if v['scrollWidth']>v['width']+2 or v['bodyWidth']>v['width']+2:
+                                  failures.append((url,width,'document overflow'))
+                                  if urlsplit(url).path.rstrip('/')=='/tools/sql':
+                                      # Diagnostic counterfactual only: never convert a live failure to PASS.
+                                      probe="""(() => {const a=document.createElement('style');a.textContent='.table-wrap{position:relative}';document.head.append(a);const r=document.documentElement;const result={width:r.clientWidth,scrollWidth:r.scrollWidth,bodyWidth:document.body.scrollWidth};a.remove();return result})()"""
+                                      pval=c.call('Runtime.evaluate',dict(expression=probe,returnByValue=True))['result']['value']
+                                      print('SQL_CONTAINMENT_PROBE '+json.dumps(dict(viewport=width,**pval)),flush=True)
                               if v['shared']:
                                   expected=0 if v['home'] else (24 if width<=680 else max(24,min(36,width*.03)))
                                   if abs(v['padding']-expected)>1: failures.append((url,width,'padding mismatch'))
