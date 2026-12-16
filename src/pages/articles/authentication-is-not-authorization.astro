@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Authentication Is Not Authorization',
+  description: 'Why verified identity is not permission: resource-level authorization, least privilege and evidence-led access governance, illustrated by a synthetic IAM case study.',
+  inLanguage: 'en',
+  author: { '@type': 'Person', '@id': 'https://federicaiengo.com/#person', name: 'Federica Iengo', url: 'https://federicaiengo.com/' },
+  mainEntityOfPage: 'https://federicaiengo.com/articles/authentication-is-not-authorization/'
+};
+---
+<Base title="Authentication Is Not Authorization | Federica Iengo" description="Why verified identity is not permission: resource-level authorization, least privilege and evidence-led access governance, illustrated by a synthetic IAM case study.">
+  <article class="article">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/articles/">Articles</a><span aria-hidden="true"> / </span><span aria-current="page">Authentication and authorization</span></nav>
+    <header class="article-head">
+      <p class="eyebrow">Cybersecurity · IAM · Access Governance</p>
+      <h1>Authentication Is Not Authorization</h1>
+      <p class="deck">A verified identity is the beginning of an access decision, not its conclusion.</p>
+      <p class="byline">By Federica Iengo</p>
+    </header>
+    <div class="fi-article-cover" style="position:relative"><svg aria-label="Two independent security gates: identity verified, access evaluated" role="img" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="iamhalo"><stop stop-color="#b58a37" stop-opacity=".36"/><stop offset="1" stop-color="#080809" stop-opacity="0"/></radialGradient><linearGradient id="iamgold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b1"/><stop offset=".35" stop-color="#d5aa52"/><stop offset=".65" stop-color="#65451e"/><stop offset="1" stop-color="#e7bb67"/></linearGradient></defs><rect width="640" height="330" fill="#080809"/><ellipse cx="320" cy="155" rx="300" ry="155" fill="url(#iamhalo)"/><g stroke="#b48b46" opacity=".14" fill="none"><path d="M0 245H640M0 270H640M0 295H640M0 320H640M320 168L0 330M320 168L160 330M320 168L480 330M320 168L640 330"/></g><g stroke="url(#iamgold)" stroke-width="9" fill="#0c0b09"><path d="M120 226V110Q120 76 154 76H218Q252 76 252 110V226Z"/><path d="M390 226V110Q390 76 424 76H488Q522 76 522 110V226Z"/></g><g stroke="#d7ae5e" fill="none" stroke-width="2"><path d="M132 214V114Q132 88 158 88H214Q240 88 240 114V214"/><path d="M402 214V114Q402 88 428 88H484Q510 88 510 114V214"/><path d="M253 151H390" stroke-dasharray="6 7"/></g><g fill="#e9c779"><circle cx="186" cy="131" r="20"/><path d="M152 185Q152 153 186 153Q220 153 220 185Z"/></g><g fill="none" stroke="#f3d996" stroke-width="5" stroke-linecap="round"><path d="M167 204l11 10 26-28"/><rect x="430" y="142" width="52" height="46" rx="6"/><path d="M441 141V127a15 15 0 0 1 30 0v14M456 160v10"/></g><g font-family="monospace" font-size="12" text-anchor="middle" fill="#f3d996"><text x="186" y="250">IDENTITY VERIFIED</text><text x="456" y="250">ACCESS EVALUATED</text><text x="320" y="143" font-size="22">≠</text><text x="320" y="300" letter-spacing="1">AUTHENTICATION ≠ AUTHORIZATION</text></g></svg><img src="/fi-mark.svg" width="40" height="40" alt="Federica Iengo official FI mark" style="position:absolute;top:10px;left:10px;width:clamp(28px,6%,40px);height:auto"/></div>
+    <div class="article-body">
+      <p>Authentication establishes that a claimant controls credentials or authenticators associated with an identity. Authorization determines whether that identity may perform a particular operation on a particular resource under the applicable policy. A successful login, including one protected by multi-factor authentication, does not establish entitlement to every resource.</p>
+      <h2>Identity is not the scope of access</h2>
+      <p>Consider a fictional SaaS supplier that processes documents on behalf of several customers. Its service identity can be legitimate, its connection authenticated and its assigned role appropriate for document processing. None of those facts establishes permission to retrieve a document belonging to a different tenant or to perform an operation outside the agreed purpose.</p>
+      <p>The distinction matters because permissions are not properties of identity alone. The requested action, resource, tenant, policy, purpose and current approval context can all change the decision. A role is a useful way to organize permissions, but a role name is not a substitute for resource-level enforcement.</p>
+      <h2>Authorization is a decision, not a label</h2>
+      <p>Least privilege limits the scope and duration of access to what is needed. A default-deny policy makes the absence of an applicable permission a reason to withhold access. The backend must enforce the policy for each relevant request; hiding an interface control does not enforce authorization.</p>
+      <p>Approvals also have a lifecycle. An approval identifier is not sufficient evidence by itself: the decision may depend on its issuer, scope, validity and revocation status. A previously permitted operation should not remain permitted merely because an old approval reference is still available.</p>
+      <h2>Testing the decision rather than assuming it</h2>
+      <p>In my independent <a href="/projects/cyber-risk-assessment/">Cyber Risk &amp; IAM case study</a>, I examined a fictional supplier-access workflow. The educational decision model initially accepted any nonempty approval identifier. That was a logical flaw: the presence of a reference was being confused with evidence of a valid authorization.</p>
+      <p>I revised the mock approval registry to bind decisions to a subject, tenant, specific document, action and expiry. The test suite includes negative cases intended to challenge those boundaries, rather than only confirm successful access.</p>
+      <p>The <a href="https://github.com/federicaiengo/data-analytics-portfolio/actions/runs/41565390636" target="_blank" rel="noopener noreferrer">3 November 2026 regression run</a> passed 58 Python unittest methods, with a separate check of 24 simulated IAM decisions. Those results establish behavior within the fictional decision model and its specified inputs. The registry is simulated: it does not independently authenticate real identities or issue authoritative approvals.</p>
+      <h2>What a passing test cannot establish</h2>
+      <p>A policy test can show that a model implements its specified rules. It cannot independently establish whether the rules are complete, the identity evidence is genuine, the runtime enforces every relevant path, or a supplier operates its controls effectively.</p>
+      <p>No real supplier, identity provider, credentials or production system was tested in this study. The fictional supplier decision remains HOLD, and residual risk remains NOT ASSESSED. The purpose is to demonstrate disciplined reasoning about permission boundaries, not to claim an external audit or deployed IAM controls.</p>
+      <h2>My assessment</h2>
+      <p>Reliable access governance begins with an explicit distinction between who is making a request and what that request is permitted to do. Authentication provides one input. Authorization requires a policy decision supported by appropriate, current evidence. The two must remain separate, including in the tests used to evaluate them.</p>
+      <h2>Technical references</h2>
+      <p><a href="https://csrc.nist.gov/glossary/term/authentication" target="_blank" rel="noopener noreferrer">NIST CSRC: Authentication</a> · <a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final" target="_blank" rel="noopener noreferrer">NIST: Attribute Based Access Control</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: Authorization Cheat Sheet</a>.</p>
+    </div>
+    <aside class="related" aria-label="Related reading">
+      <p class="eyebrow">Related reading</p>
+      <h2>From policy to evidence</h2>
+      <p><a href="/projects/cyber-risk-assessment/">Cyber Risk &amp; IAM — independent case study →</a></p>
+      <p><a href="/articles/reliable-data-pipelines/">Reliable Data Pipelines Need More Than Successful Executions →</a></p>
+    </aside>
+    <script type="application/ld+json" set:html={JSON.stringify(articleStructuredData)} />
+  </article>
+</Base>
+<style>
+.article{max-width:980px;margin:0 auto}
+.breadcrumbs{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:#aaa;margin-bottom:3.4rem}
+.breadcrumbs a{color:#EFCB67}
+.article-head{max-width:880px;margin-bottom:3.5rem}
+.article-head h1{font-size:clamp(2.4rem,5vw,4.2rem);max-width:940px;margin:1rem 0 1.2rem}
+.deck{font-size:clamp(1.12rem,2vw,1.33rem);color:#c7c4bb;max-width:690px}
+.byline{font-size:.8rem;color:#aaa;margin-top:1.75rem}
+.article-body{max-width:760px}
+.article-body p{font-size:1.045rem;line-height:1.9;color:#c8c6bf;margin:0 0 1.4rem}
+.article-body p:first-child{font-size:1.16rem;color:#e4e0d6}
+.article-body h2{font-size:clamp(1.5rem,3vw,2.08rem);margin:3.5rem 0 1.3rem;line-height:1.25}
+.related{max-width:760px;margin:4.5rem 0 1rem;border:1px solid #4a3d22;border-radius:14px;background:linear-gradient(135deg,#17140d,#0d0d0c);padding:2rem}
+.related h2{font-size:1.35rem;margin:.5rem 0 1rem}
+.related p:not(.eyebrow){font-size:.94rem;color:#bcb8ae}
+.related a{display:inline-block;color:#FFD554;font-weight:700;margin-top:.5rem}
+@media(max-width:680px){.breadcrumbs{margin-bottom:2rem}.article-head{margin-bottom:2.4rem}.article-body p{font-size:1rem;line-height:1.8}.article-body h2{margin-top:2.6rem}.related{padding:1.3rem;margin-top:3rem}}
+</style>
+
