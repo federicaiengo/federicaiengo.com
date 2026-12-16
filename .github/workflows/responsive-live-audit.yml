@@ -1,0 +1,157 @@
+name: Responsive live browser audit (no deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/responsive-live-audit.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, federica-home]
+    timeout-minutes: 15
+    steps:
+      - name: Verify runner and existing browser
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_NAME -ne 'federica-site-pc' -or $env:RUNNER_OS -ne 'Windows') { throw 'Wrong runner' }
+          $paths = @(
+            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+            "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
+            "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+            "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+            "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+          )
+          $browser = $paths | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+          if (-not $browser) { throw 'No existing Chromium browser; no installation attempted' }
+          "FI_BROWSER=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Measure live routes using isolated Chromium CDP session
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $script = @'
+          import asyncio, json, os, sys, tempfile, subprocess, urllib.request, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          import base64, hashlib, socket, struct, time
+          ORIGIN = 'https://federicaiengo.com'
+          def get(url):
+              with urllib.request.urlopen(url, timeout=20) as r: return r.read()
+          def sitemap(url, seen):
+              if url in seen: return set()
+              seen.add(url)
+              if urlsplit(url).netloc != urlsplit(ORIGIN).netloc: raise ValueError(url)
+              root = ET.fromstring(get(url))
+              locs = [x.text.strip() for x in root.findall('.//{*}loc') if x.text]
+              if root.tag.endswith('sitemapindex'):
+                  return set().union(*(sitemap(x, seen) for x in locs))
+              return set(locs)
+          class CDP:
+              def __init__(self, url):
+                  u = urlsplit(url)
+                  self.s = socket.create_connection((u.hostname, u.port), timeout=30)
+                  self.f = self.s.makefile('rb')
+                  key = base64.b64encode(os.urandom(16)).decode()
+                  self.s.sendall(('GET '+u.path+' HTTP/1.1\r\nHost: '+u.netloc+'\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: '+key+'\r\nSec-WebSocket-Version: 13\r\n\r\n').encode())
+                  status = self.f.readline()
+                  headers = {}
+                  while True:
+                      line = self.f.readline()
+                      if line in (b'\r\n', b''): break
+                      k,v = line.decode().split(':',1); headers[k.lower()] = v.strip()
+                  expected = base64.b64encode(hashlib.sha1((key+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').encode()).digest()).decode()
+                  if b' 101 ' not in status or headers.get('sec-websocket-accept') != expected: raise RuntimeError(status)
+                  self.i = 0
+              def send(self, payload, opcode=1):
+                  n=len(payload); mask=os.urandom(4)
+                  h=bytes([128|opcode,128|n]) if n<126 else bytes([128|opcode,254])+struct.pack('!H',n) if n<65536 else bytes([128|opcode,255])+struct.pack('!Q',n)
+                  self.s.sendall(h+mask+bytes(v^mask[i%4] for i,v in enumerate(payload)))
+              def receive(self):
+                  chunks=[]
+                  while True:
+                      a,b=self.f.read(2); n=b&127
+                      if n==126: n=struct.unpack('!H',self.f.read(2))[0]
+                      if n==127: n=struct.unpack('!Q',self.f.read(8))[0]
+                      mask=self.f.read(4) if b&128 else None
+                      p=self.f.read(n)
+                      if mask: p=bytes(v^mask[i%4] for i,v in enumerate(p))
+                      if a&15==8: raise RuntimeError('Browser closed websocket')
+                      if a&15==9: self.send(p,10); continue
+                      if a&15==10: continue
+                      chunks.append(p)
+                      if a&128: return json.loads(b''.join(chunks))
+              def call(self, method, params=None):
+                  self.i+=1; i=self.i
+                  self.send(json.dumps(dict(id=i,method=method,params=params or {})).encode())
+                  while True:
+                      x=self.receive()
+                      if x.get('id')==i:
+                          if 'error' in x: raise RuntimeError(x['error'])
+                          return x.get('result',{})
+          JS = """(() => {
+            const h=document.querySelector('.site-header'), m=document.querySelector('main#main-content');
+            const root=document.documentElement;
+            const r=e=>e.getBoundingClientRect();
+            const first=m?.querySelector(':scope > .hero > div:first-child, :scope .fi-profile-hero > div:first-child') || m?.firstElementChild;
+            return {url:location.href,ready:document.readyState,width:root.clientWidth,scrollWidth:root.scrollWidth,
+              bodyWidth:document.body.scrollWidth,shared:!!(h&&m),
+              padding:m?parseFloat(getComputedStyle(m).paddingTop):null,
+              gap:h&&first?r(first).top-r(h).bottom:null,
+              mainGap:h&&m?r(m).top-r(h).bottom:null,
+              offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=r(e);return b.width>0&&b.right>root.clientWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('pre, [class*=scroll]')}).slice(0,8).map(e=>e.tagName+'.'+String(e.className).slice(0,80))};
+          })()"""
+          def main():
+              urls=sitemap(ORIGIN+'/sitemap-index.xml',set())
+              urls.update(ORIGIN+p for p in ['/', '/articles/authentication-is-not-authorization/', '/professional-profile/', '/tools/sql/'])
+              assert all(urlsplit(u).scheme=='https' and urlsplit(u).netloc==urlsplit(ORIGIN).netloc for u in urls)
+              failures=[]; count=0
+              with tempfile.TemporaryDirectory(prefix='fi-responsive-') as profile:
+                  p=subprocess.Popen([os.environ['FI_BROWSER'],'--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  try:
+                      portfile=os.path.join(profile,'DevToolsActivePort')
+                      for _ in range(100):
+                          if os.path.exists(portfile): break
+                          if p.poll() is not None: raise RuntimeError('Browser exited')
+                          time.sleep(.2)
+                      with open(portfile) as f: port=int(f.readline())
+                      targets=json.loads(get('http://127.0.0.1:'+str(port)+'/json/list'))
+                      c=CDP(next(x['webSocketDebuggerUrl'] for x in targets if x['type']=='page'))
+                      c.call('Page.enable')
+                      for width in [375,680,681,768,1280]:
+                          c.call('Emulation.setDeviceMetricsOverride',dict(width=width,height=900,deviceScaleFactor=1,mobile=False))
+                          for url in sorted(urls):
+                              result=c.call('Page.navigate',dict(url=url))
+                              if result.get('errorText'): raise RuntimeError(result)
+                              for _ in range(100):
+                                  v=c.call('Runtime.evaluate',dict(expression=JS,returnByValue=True)).get('result',{}).get('value',{})
+                                  if v.get('ready')=='complete' and v.get('url','').rstrip('/')==url.rstrip('/'): break
+                                  time.sleep(.15)
+                              else: raise RuntimeError('Navigation not ready: '+url)
+                              c.call('Runtime.evaluate',dict(expression='document.fonts.ready.then(()=>true)',awaitPromise=True,returnByValue=True))
+                              v=c.call('Runtime.evaluate',dict(expression=JS,returnByValue=True))['result']['value']
+                              count+=1
+                              print(json.dumps(dict(viewport=width,**v)),flush=True)
+                              if v['scrollWidth']>v['width']+2 or v['bodyWidth']>v['width']+2: failures.append((url,width,'document overflow'))
+                              if v['shared']:
+                                  expected=24 if width<=680 else max(24,min(36,width*.03))
+                                  if abs(v['padding']-expected)>1: failures.append((url,width,'padding mismatch'))
+                                  if v['gap'] is None or v['gap']<0 or v['gap']>expected+20: failures.append((url,width,'entry gap'))
+                              elif urlsplit(url).path.rstrip('/')!='/tools/sql': failures.append((url,width,'shared layout missing'))
+                      c.s.close()
+                  finally:
+                      p.terminate()
+                      try: p.wait(timeout=10)
+                      except subprocess.TimeoutExpired: p.kill(); p.wait()
+              print('Measured',count,'route/viewport pairs; failures:',json.dumps(failures),flush=True)
+              if failures: sys.exit(1)
+          if __name__=='__main__': main()
+          '@
+          $file = Join-Path $env:RUNNER_TEMP ("fi-responsive-" + $env:GITHUB_RUN_ID + ".py")
+          try {
+            Set-Content -LiteralPath $file -Value $script -Encoding UTF8
+            python $file
+            if ($LASTEXITCODE -ne 0) { throw 'Responsive browser audit failed' }
+          } finally {
+            Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue
+          }
