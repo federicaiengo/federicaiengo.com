@@ -106,7 +106,9 @@ a:hover{color:#fff;text-decoration-color:var(--gold)}
 .brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;letter-spacing:-.025em;text-decoration:none;font-size:clamp(1.17rem,1.5vw,1.25rem);line-height:1.3}.brand>img{width:32px;height:32px;flex:none}.brand .brand-wordmark{color:var(--text);white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:-.045em}.brand .brand-wordmark>span{color:var(--gold)}
 .site-header nav{display:flex;gap:24px;flex-wrap:wrap}.site-header nav a{text-decoration:none;color:#aaa;font-size:.92rem;font-weight:600}.site-header nav a:hover{color:var(--text)}
 main{min-height:75vh;padding:clamp(64px,9vw,116px) 0 110px}
-main.home-main{padding-top:clamp(28px,3.5vw,44px)}
+main.home-main{padding-top:clamp(24px,3vw,36px)}
+main.home-main > .hero{padding-top:0}
+main.home-main > .hero > div:first-child{align-self:start;min-width:0}
 h1,h2,h3{letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:clamp(2.5rem,5.2vw,4.8rem);line-height:1.12;letter-spacing:-.045em;max-width:1000px;margin:1.1rem 0 1.6rem;font-weight:600;color:var(--text)}h1 .title-accent{color:var(--gold);font-style:normal}h1 .title-accent-bronze{color:var(--bronze);font-style:normal}@supports ((-webkit-background-clip:text) or (background-clip:text)){h1 .title-accent,.brand .brand-wordmark>span{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}h1 .title-accent-bronze{background:var(--metal-bronze);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.08;margin:3.2rem 0 1rem}
@@ -125,7 +127,7 @@ footer{border-top:1px solid #1d1d1d;padding:30px 0 38px;color:#999;display:flex;
 ::selection{background:#6f5c2c;color:#fff}
 .skip-link{position:absolute;left:12px;top:-80px;z-index:10;padding:12px 18px;background:var(--gold);color:#111;border-radius:8px;font-weight:700}.skip-link:focus{top:12px}
 a:focus-visible,.copy-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}
-@media(max-width:680px){body{padding:0 20px}.site-header{min-height:78px;align-items:flex-start;padding:22px 0;flex-direction:column;gap:15px}nav{gap:16px}main{padding-top:38px}main.home-main{padding-top:22px}h1{font-size:clamp(2rem,8.3vw,2.7rem);line-height:1.16;margin:1rem 0 1.4rem}h2{margin-top:2.7rem}.grid{grid-template-columns:1fr}.card{padding:21px;min-height:0}.card:before{left:21px}footer{flex-direction:column}}
+@media(max-width:680px){body{padding:0 20px}.site-header{min-height:78px;align-items:flex-start;padding:22px 0;flex-direction:column;gap:15px}nav{gap:16px}main{padding-top:38px}main.home-main{padding-top:24px}h1{font-size:clamp(2rem,8.3vw,2.7rem);line-height:1.16;margin:1rem 0 1.4rem}h2{margin-top:2.7rem}.grid{grid-template-columns:1fr}.card{padding:21px;min-height:0}.card:before{left:21px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 
 /* FI Evidence Studio / interior edition. The approved home-main is excluded. */
@@ -140,7 +142,7 @@ body:has(> main:not(.home-main))>.site-header nav a{font-size:.84rem;color:#c5c1
 body:has(> main:not(.home-main))>.site-header nav a:hover{color:var(--gold)}
 main:not(.home-main){
   --line:#393024;--surface:#0c0b09;--measure:760px;
-  position:relative;min-width:0;padding-top:clamp(48px,6.5vw,94px);
+  position:relative;min-width:0;padding-top:clamp(24px,3vw,36px);
   background:radial-gradient(ellipse 52% 360px at 85% 0%,#a9792520,transparent 100%);
 }
 main:not(.home-main) h1{font-size:clamp(2.4rem,5.8vw,5.35rem);font-weight:800;line-height:1.04;letter-spacing:-.055em;overflow-wrap:break-word}
@@ -171,10 +173,11 @@ main:not(.home-main) .article-card .fi-article-cover{margin:0 0 1.4rem}
 main:not(.home-main) .fi-article-cover{display:block;width:100%;max-width:880px;margin:0 0 2.5rem;background:#080809;border:0}
 main:not(.home-main) .fi-article-cover svg{display:block;width:100%;height:auto;aspect-ratio:640/330}
 main:not(.home-main) .fi-profile-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:none}
+main:not(.home-main) .fi-profile-hero > div:first-child{align-self:start;min-width:0}
 main:not(.home-main) .fi-profile-hero .fi-portrait{display:block;width:100%;max-width:430px;height:auto;margin:auto;mix-blend-mode:lighten;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
 body:has(> main:not(.home-main))>footer{border-top-color:#30291a}
 @media(max-width:800px){main:not(.home-main) .fi-profile-hero{grid-template-columns:minmax(0,1fr)}main:not(.home-main) .fi-profile-hero .fi-portrait{max-width:340px}main:not(.home-main) h1{font-size:clamp(2rem,8vw,3.8rem)}}
-@media(max-width:680px){body:has(> main:not(.home-main))>.site-header{padding-block:18px;gap:12px}body:has(> main:not(.home-main))>.site-header nav{gap:12px}main:not(.home-main){padding-top:38px}main:not(.home-main) .fi-article-cover{margin-bottom:1.5rem}}
+@media(max-width:680px){body:has(> main:not(.home-main))>.site-header{padding-block:18px;gap:12px}body:has(> main:not(.home-main))>.site-header nav{gap:12px}main:not(.home-main){padding-top:24px}main:not(.home-main) .fi-article-cover{margin-bottom:1.5rem}}
 @media(prefers-reduced-motion:reduce){main:not(.home-main) .card,main:not(.home-main) .casegrid>a{transition:none;transform:none}}
 
 </style>
