@@ -118,12 +118,15 @@ jobs:
             const h=document.querySelector('.site-header'), m=document.querySelector('main#main-content');
             const root=document.documentElement;
             const r=e=>e.getBoundingClientRect();
+            const sql=!h&&location.pathname==='/tools/sql/';
             const first=m?.querySelector(':scope > .hero > div:first-child, :scope .fi-profile-hero > div:first-child') || m?.firstElementChild;
-            return {url:location.href,title:document.title,status:performance.getEntriesByType('navigation')[0]?.responseStatus??null,ready:document.readyState,width:root.clientWidth,scrollWidth:root.scrollWidth,
+            return {url:location.href,title:document.title,status:performance.getEntriesByType('navigation')[0]?.responseStatus??null,ready:document.readyState,viewportWidth:window.innerWidth,home:m?.classList.contains('home-main')??false,width:root.clientWidth,scrollWidth:root.scrollWidth,
               bodyWidth:document.body.scrollWidth,shared:!!(h&&m),
               padding:m?parseFloat(getComputedStyle(m).paddingTop):null,
               gap:h&&first?r(first).top-r(h).bottom:null,
               mainGap:h&&m?r(m).top-r(h).bottom:null,
+              titleGap:h&&m?.querySelector('h1')?r(m.querySelector('h1')).top-r(h).bottom:null,
+              sqlDetails:sql?[...document.querySelectorAll('body *')].filter(e=>{const b=r(e);return b.width>0&&(b.right>root.clientWidth+2||b.left<-2)&&!e.closest('svg')}).slice(0,100).map(e=>{const b=r(e),chain=[];for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(s.overflowX!=='visible'){const q=r(p);chain.push({el:p.tagName+'.'+p.className,x:s.overflowX,left:q.left,right:q.right,client:p.clientWidth,scroll:p.scrollWidth});}}return {el:e.tagName+'#'+e.id+'.'+e.className,left:b.left,right:b.right,position:getComputedStyle(e).position,clip:chain}}):null,
               offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=r(e);return b.width>0&&b.right>root.clientWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('pre, [class*=scroll]')}).slice(0,8).map(e=>e.tagName+'.'+String(e.className).slice(0,80))};
           })()"""
           def main():
@@ -161,11 +164,11 @@ jobs:
                               count+=1
                               if v['status'] not in (None,0,200): failures.append((url,width,'HTTP status '+str(v['status'])))
                               if urlsplit(url).path.rstrip('/')=='/tools/sql' and 'SQL Visual Laboratory' not in v['title']: failures.append((url,width,'SQL identity mismatch'))
-                              if abs(v['width']-width)>2: failures.append((url,width,'viewport mismatch'))
+                              if abs(v['viewportWidth']-width)>1: failures.append((url,width,'viewport mismatch'))
                               print(json.dumps(dict(viewport=width,**v)),flush=True)
                               if v['scrollWidth']>v['width']+2 or v['bodyWidth']>v['width']+2: failures.append((url,width,'document overflow'))
                               if v['shared']:
-                                  expected=24 if width<=680 else max(24,min(36,width*.03))
+                                  expected=0 if v['home'] else (24 if width<=680 else max(24,min(36,width*.03)))
                                   if abs(v['padding']-expected)>1: failures.append((url,width,'padding mismatch'))
                                   if v['gap'] is None or v['gap']<0 or v['gap']>expected+20: failures.append((url,width,'entry gap'))
                               elif urlsplit(url).path.rstrip('/')!='/tools/sql': failures.append((url,width,'shared layout missing'))
