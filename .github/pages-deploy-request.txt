@@ -189,3 +189,9 @@ Release: 2026-12-08 independent SQL grain reconciliation evidence
 Source commit: d19526f566b0810ab1c421e6c83b090e1851fa6b
 Preflight: 48081587860 job 147530788438 SUCCESS, logs Ran 91 tests in 2.201s, OK. Portfolio CI 48081467625 job 147530363026 SUCCESS; independent SQLite example 8/8 tests OK, separate from original DuckDB validation.
 Authorization: owner explicitly requested release after PASS. Scope: E-Commerce technical evidence and source regression only; preserve approved design, portraits, identity, SEO and privacy. No CV, draft articles, private records, DNS or workflow changes. Existing guarded Pages build and deployment required; independent HTTPS verification remains separate.
+
+
+Release: 2026-12-16 Authentication Is Not Authorization article
+Source commit: abbda83b87c562762d0237ef353a395f972f49e8
+Preflight: run 49858367021 job 153636112675 SUCCESS; logs Ran 94 tests in 1.471s, OK; source/reference/visual audit step and Astro build SUCCESS, including article route. Dedicated runner verified.
+Authorization: owner explicitly requested publication after PASS. Scope: IAM article, archive, reciprocal case study link and three regression tests. Preserve approved FI assets, homepage, layout, portraits, DNS and other portfolio evidence. No social submission. Verify guarded deployment and actual public availability separately.
