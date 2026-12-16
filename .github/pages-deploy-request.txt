@@ -195,3 +195,9 @@ Release: 2026-12-16 Authentication Is Not Authorization article
 Source commit: abbda83b87c562762d0237ef353a395f972f49e8
 Preflight: run 49858367021 job 153636112675 SUCCESS; logs Ran 94 tests in 1.471s, OK; source/reference/visual audit step and Astro build SUCCESS, including article route. Dedicated runner verified.
 Authorization: owner explicitly requested publication after PASS. Scope: IAM article, archive, reciprocal case study link and three regression tests. Preserve approved FI assets, homepage, layout, portraits, DNS and other portfolio evidence. No social submission. Verify guarded deployment and actual public availability separately.
+
+
+Release: 2026-12-16 shared responsive entry spacing
+Source commit: e733eb907d1fd8d158a6799a7234343c24ba6dd4
+Preflight: runs 49877151210 and 49877140569 completed SUCCESS; latest logs confirm 96 tests executed successfully, source/reference/visual audits and Astro build passed.
+Authorization: owner explicitly requested deployment after successful tests. Scope: shared entry spacing and About alignment; preserve approved graphics, portraits, content and functionality. Existing guarded Pages pipeline only. Live rendered desktop/mobile measurements remain separate pending verification.
